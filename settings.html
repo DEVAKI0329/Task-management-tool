@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Settings - TaskFlow</title>
+  <style>
+    body{font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif; background:linear-gradient(135deg,#f5f7fa,#c3cfe2); margin:0}
+    .settings-container{max-width:800px;margin:40px auto;padding:20px}
+    .card{background:white;border-radius:12px;padding:24px;box-shadow:0 8px 32px rgba(0,0,0,0.08)}
+    .row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f0f0}
+    label{font-weight:600;color:#333}
+    .hint{font-size:13px;color:#666}
+    .btn-row{display:flex;gap:12px;justify-content:flex-end;margin-top:18px}
+    .btn{padding:10px 16px;border-radius:8px;border:none;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}
+    .btn-secondary{background:#f0f0f0}
+  </style>
+</head>
+<body>
+  <div class="settings-container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h2 style="margin:0">⚙️ Settings</h2>
+      <div>
+        <a href="dashboard.html" style="margin-right:12px;text-decoration:none;color:#667eea;font-weight:600">← Dashboard</a>
+        <a href="task.html" style="text-decoration:none;color:#667eea;font-weight:600">Tasks →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <label for="settingDark">Enable Dark Mode</label>
+          <div class="hint">Toggle dark theme across the app</div>
+        </div>
+        <div>
+          <input type="checkbox" id="settingDark">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="settingNotifications">Notifications</label>
+          <div class="hint">Enable simple in-app notifications (placeholder)</div>
+        </div>
+        <div>
+          <input type="checkbox" id="settingNotifications">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="settingCompact">Compact Task List</label>
+          <div class="hint">Use compact spacing in task lists</div>
+        </div>
+        <div>
+          <input type="checkbox" id="settingCompact">
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="location='dashboard.html'">Cancel</button>
+        <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Load saved settings into form
+    function initSettingsPage(){
+      try{
+        const s = JSON.parse(localStorage.appSettings || '{}');
+        document.getElementById('settingDark').checked = !!s.darkMode;
+        document.getElementById('settingNotifications').checked = !!s.notifications;
+        document.getElementById('settingCompact').checked = !!s.compactList;
+      }catch(e){console.error('load settings',e)}
+    }
+
+    function saveSettings(){
+      const s = {
+        darkMode: document.getElementById('settingDark').checked,
+        notifications: document.getElementById('settingNotifications').checked,
+        compactList: document.getElementById('settingCompact').checked
+      };
+      try{
+        localStorage.appSettings = JSON.stringify(s);
+        // Apply dark mode immediately
+        if(s.darkMode) document.body.classList.add('dark'); else document.body.classList.remove('dark');
+        alert('Settings saved');
+      }catch(e){console.error('save settings',e); alert('Failed to save settings');}
+    }
+
+    window.addEventListener('DOMContentLoaded', initSettingsPage);
+  </script>
+  
+</body>
+
+</html>

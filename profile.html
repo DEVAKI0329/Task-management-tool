@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - TaskFlow</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    .profile-navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .navbar-logo {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .navbar-right {
+      display: flex;
+      gap: 10px;
+    }
+
+    .navbar-btn {
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: 13px;
+    }
+
+    .navbar-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* CONTAINER */
+    .profile-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+
+    .profile-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    /* HEADER SECTION */
+    .profile-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 30px;
+      text-align: center;
+      color: white;
+    }
+
+    .profile-header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    /* PROFILE PICTURE */
+    .profile-pic-section {
+      padding: 30px;
+      text-align: center;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .profile-pic-container {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #profilePic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #f0f0f0;
+      object-fit: cover;
+      border: 4px solid #667eea;
+    }
+
+    .file-input {
+      display: block;
+      margin: 15px auto;
+      padding: 10px 15px;
+      border: 2px solid #667eea;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    /* FORM SECTION */
+    .profile-form-section {
+      padding: 30px;
+    }
+
+    .form-section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin: 0 0 20px 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #667eea;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 8px rgba(102, 126, 234, 0.2);
+    }
+
+    /* STATS SECTION */
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      padding: 30px;
+      background: #f8f9fa;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+    }
+
+    .stat-label {
+      color: #999;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #667eea;
+    }
+
+    /* BUTTONS */
+    .profile-actions {
+      padding: 30px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+      border: 2px solid #e9ecef;
+    }
+
+    .btn-secondary:hover {
+      background: #e9ecef;
+    }
+
+    .btn-danger {
+      background: #dc3545;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #c82333;
+    }
+
+    /* INFO BOX */
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #667eea;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #333;
+    }
+
+    /* RESPONSIVENESS */
+    @media (max-width: 600px) {
+      .profile-header h1 {
+        font-size: 22px;
+      }
+
+      .profile-pic-section {
+        padding: 20px;
+      }
+
+      #profilePic {
+        width: 100px;
+        height: 100px;
+      }
+
+      .profile-form-section,
+      .profile-stats,
+      .profile-actions {
+        padding: 20px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .profile-actions {
+        flex-direction: column;
+      }
+
+      .navbar-right {
+        flex-direction: column;
+      }
+
+      .navbar-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="profile-navbar">
+  <div class="navbar-left">
+    <h1 class="navbar-logo">📋 TaskFlow</h1>
+  </div>
+  <div class="navbar-right">
+    <button class="navbar-btn" onclick="location='dashboard.html'">📊 Dashboard</button>
+    <button class="navbar-btn" onclick="location='task.html'">📝 Tasks</button>
+    <button class="navbar-btn" onclick="logout()">🚪 Logout</button>
+  </div>
+</div>
+
+<!-- Main Container -->
+<div class="profile-container">
+  
+  <!-- Profile Card -->
+  <div class="profile-card">
+    
+    <!-- Header -->
+    <div class="profile-header">
+      <h1>👤 My Profile</h1>
+      <p>Manage your account information</p>
+    </div>
+
+    <!-- Profile Picture Section -->
+    <div class="profile-pic-section">
+      <img id="profilePic" alt="Profile Picture">
+      <label for="photoInput" style="cursor: pointer; display: block; margin: 15px 0; text-align: center;">
+        <input type="file" id="photoInput" class="file-input" onchange="uploadPhoto(event)" accept="image/*">
+        <span style="display: block; margin-top: 10px; color: #667eea; font-weight: 600;">📷 Change Profile Photo</span>
+      </label>
+    </div>
+
+    <!-- Info Box -->
+    <div style="padding: 0 30px;">
+      <div class="info-box">
+        ℹ️ Keep your profile information up to date to maintain security
+      </div>
+    </div>
+
+    <!-- Account Information Form -->
+    <div class="profile-form-section">
+      
+      <div class="form-section-title">📝 Account Information</div>
+      
+      <div class="form-group">
+        <label for="editName">Full Name</label>
+        <input type="text" id="editName" placeholder="Enter your full name">
+      </div>
+
+      <div class="form-group">
+        <label for="editEmail">Email Address</label>
+        <input type="email" id="editEmail" placeholder="Enter your email address">
+      </div>
+
+      <div class="form-group">
+        <label for="newPass">Password</label>
+        <input type="password" id="newPass" placeholder="Leave blank to keep current password">
+      </div>
+
+    </div>
+
+    <!-- Profile Statistics -->
+    <div class="profile-stats">
+      <div class="stat-box">
+        <div class="stat-label">Total Tasks</div>
+        <div class="stat-value" id="taskCount">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Completed</div>
+        <div class="stat-value" id="completedCount">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Pending</div>
+        <div class="stat-value" id="pendingCount">0</div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="profile-actions">
+      <button class="btn btn-primary" onclick="saveProfile()">💾 Save Changes</button>
+      <button class="btn btn-secondary" onclick="location='dashboard.html'">↩️ Back</button>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+  // Initialize profile page
+  window.addEventListener('DOMContentLoaded', function() {
+    loadProfileData();
+    loadProfileStats();
+  });
+
+  function loadProfileData() {
+    const editName = document.getElementById('editName');
+    const editEmail = document.getElementById('editEmail');
+    const profilePic = document.getElementById('profilePic');
+
+    if(editName) editName.value = localStorage.name || '';
+    if(editEmail) editEmail.value = localStorage.email || '';
+    if(localStorage.photo && profilePic) profilePic.src = localStorage.photo;
+  }
+
+  function loadProfileStats() {
+    try {
+      const tasks = JSON.parse(localStorage.tasks) || [];
+      const completed = tasks.filter(t => t.completed).length;
+      const pending = tasks.filter(t => !t.completed).length;
+
+      const taskCountEl = document.getElementById('taskCount');
+      const completedEl = document.getElementById('completedCount');
+      const pendingEl = document.getElementById('pendingCount');
+
+      if(taskCountEl) taskCountEl.textContent = tasks.length;
+      if(completedEl) completedEl.textContent = completed;
+      if(pendingEl) pendingEl.textContent = pending;
+    } catch(e) {
+      console.error('Error loading stats:', e);
+    }
+  }
+</script>
+</body>
+</html>
